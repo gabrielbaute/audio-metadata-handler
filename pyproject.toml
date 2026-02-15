@@ -1,0 +1,15 @@
+[project]
+name = "audio-metadata-handler"
+version = "0.0.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "mutagen>=1.47.0",
+    "pydantic>=2.12.5",
+]
+
+[dependency-groups]
+dev = [
+    "bumpver>=2025.1131",
+]
