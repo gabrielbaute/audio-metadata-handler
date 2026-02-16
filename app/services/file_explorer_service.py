@@ -81,7 +81,7 @@ class FileService:
         """
         try:
             audio_file = AudioFile(
-                id=str(uuid.uuid4()),
+                id=uuid.uuid4(),
                 file_path=file_path,
                 file_name=file_path.name,
                 file_format=self.parse_format(file_path.suffix),
@@ -213,7 +213,7 @@ class FileService:
                         cover_path = self._find_cover_image(album_path)
                         
                         albums.append(AlbumFolder(
-                            id=str(uuid.uuid4()),
+                            id=uuid.uuid4(),
                             name=album_path.name,
                             path=album_path,
                             track_count=audio_files.count,

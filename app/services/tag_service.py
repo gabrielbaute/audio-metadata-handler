@@ -1,8 +1,6 @@
 import logging
-from pathlib import Path
 from mutagen.mp3 import MP3
 from mutagen.easyid3 import EasyID3
-from typing import Optional, List, Dict, Union
 
 from app.models import FileTags, FileTagsList, AudioFile, AudioFilesList
 from app.enums import Format, Bitrate
