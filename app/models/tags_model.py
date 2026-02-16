@@ -30,5 +30,5 @@ class FileTags(BaseModel):
     language: Optional[str] = Field(None, description="Language of the file")
 
 class FileTagsList(BaseModel):
-    cound: int = Field(..., description="Count of files found")
+    count: int = Field(..., description="Count of files found")
     metadata: List[FileTags] = Field(..., description="List of metadata found")
