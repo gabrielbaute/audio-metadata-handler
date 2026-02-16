@@ -14,4 +14,5 @@ class AudioFile(BaseModel):
 
 class AudioFilesList(BaseModel):
     count: int = Field(..., description="Count of files found")
+    total_size: int = Field(..., description="Total size of files in bytes")
     audio_files: List[AudioFile] = Field(..., description="List of audio files found")
