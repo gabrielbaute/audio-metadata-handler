@@ -29,6 +29,9 @@ class AppSettings:
     API_LOG_LEVEL: str = "info"
     API_CORS_ORIGINS: list[str] = ["*"]
 
+    # Directorio de música
+    MUSIC_DIR = os.getenv("MUSIC_DIR", "C:/users/user/music")
+
     @staticmethod
     def ensure_dirs():
         """
