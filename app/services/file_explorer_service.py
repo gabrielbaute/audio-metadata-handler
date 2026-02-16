@@ -205,25 +205,9 @@ class FileService:
             albums = []
             for album_path in artist_path.iterdir():
                 if album_path.is_dir():
-                    try:
-                        # Get all audio files in the album
-                        audio_files = self.get_audio_files(album_path)
-                        
-                        # Detectar posibles carátulas
-                        cover_path = self._find_cover_image(album_path)
-                        
-                        albums.append(AlbumFolder(
-                            id=uuid.uuid4(),
-                            name=album_path.name,
-                            path=album_path,
-                            track_count=audio_files.count,
-                            total_size=audio_files.total_size,
-                            formats=list(set(f.file_format.value for f in audio_files.audio_files)),
-                            cover_path=cover_path
-                        ))
-                    except Exception as e:
-                        self.logger.error(f"Error processing album {album_path}: {e}")
-                        continue
+                    album = self.get_album_details(album_path)
+                    if album:
+                        albums.append(album)
             
             if not albums:
                 self.logger.warning(f"No albums found for artist: {artist_path.name}")
@@ -244,6 +228,42 @@ class FileService:
             self.logger.error(f"Error getting artist albums for {artist_path}: {e}")
             return None
 
+    def get_album_details(self, album_path: Path) -> Optional[AlbumFolder]:
+        """
+        Get detailed information about an album.
+
+        Args:
+            album_path (Path): Path to the album directory.
+
+        Returns:
+            Optional[AlbumFolder]: Album folder if exists, None otherwise.
+        """
+        if not album_path.is_dir():
+            self.logger.warning(f"Album path does not exist: {album_path}")
+            return None
+
+        try:
+            # Get all audio files in the album
+            audio_files = self.get_audio_files(album_path)
+            
+            # Detectar posibles carátulas
+            cover_path = self._find_cover_image(album_path)
+            
+            album = AlbumFolder(
+                id=uuid.uuid4(),
+                name=album_path.name,
+                path=album_path,
+                track_count=audio_files.count,
+                total_size=audio_files.total_size,
+                formats=list(set(f.file_format.value for f in audio_files.audio_files)),
+                cover_path=cover_path
+            )
+            
+            return album
+
+        except Exception as e:
+            self.logger.error(f"Error processing album {album_path}: {e}")
+            return None
 
     def get_directory_stats(self, path: Path) -> DirectoryStats:
         """
