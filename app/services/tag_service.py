@@ -96,22 +96,24 @@ class TagService:
     
     def set_genre(self, audio_file: AudioFile, genre: str) -> AudioFile:
         """
-        Set genre to audio file.
-
-        Args:
-            audio_file (AudioFile): Audio file.
-            genre (str): Genre.
-        
-        Returns:
-            AudioFile: Audio file.
+        Set genre to audio file using mutagen's File abstraction for broad support.
         """
+        from mutagen import File as MutagenFile
         try:
+            # MutagenFile detecta automáticamente el formato (FLAC, MP3, etc.)
+            audio = MutagenFile(audio_file.file_path)
+            if audio is None:
+                raise ValueError(f"Could not open file: {audio_file.file_path}")
+                
+            # El mapeo de etiquetas varía ligeramente entre formatos
             if audio_file.file_format == Format.MP3:
-                tags = MP3(audio_file.file_path, ID3=EasyID3)
+                # Si usas ID3 estándar
+                audio["genre"] = genre 
             else:
-                tags = EasyID3(audio_file.file_path)
-            tags["genre"] = genre
-            tags.save()
+                # Para FLAC/Vorbis suelen ser listas
+                audio["genre"] = [genre]
+                
+            audio.save()
             return audio_file
         except Exception as e:
             self.logger.error(f"Error setting genre: {e}")
