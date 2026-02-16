@@ -1,4 +1,9 @@
+import os
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
+
 
 __version__ = "0.2.0"
 
@@ -14,6 +19,15 @@ class AppSettings:
     APP_DIR: Path = Path.home() / f".{NAME}"
     TEMP_DIR: Path = APP_DIR / "temp"
     LOGS_DIR: Path = APP_DIR / "logs"
+
+    # API
+    API_PORT: int = int(os.getenv("API_PORT", 8000))
+    API_HOST: str = os.getenv("API_HOST", "0.0.0.0")
+    API_RELOAD: bool = False
+    API_DEBUG: bool = False
+    API_WORKERS: int = 1
+    API_LOG_LEVEL: str = "info"
+    API_CORS_ORIGINS: list[str] = ["*"]
 
     @staticmethod
     def ensure_dirs():
