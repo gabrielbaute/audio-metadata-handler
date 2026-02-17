@@ -8,11 +8,11 @@ MHLogger.setup_logging()
 
 logger = logging.getLogger(f"[{__name__}]")
 
-def main(file_path: Path, genre: str):
+def main(file_path: str, genre: str):
     file_service = FileService()
     tag_service = TagService()
 
-    audio_files = file_service.get_audio_files(file_path)
+    audio_files = file_service.get_audio_files(Path(file_path))
     for audio_file in audio_files.audio_files:
         audio_file = tag_service.set_genre(audio_file, genre)
         logger.info(f"Set genre: {audio_file.file_name}")
