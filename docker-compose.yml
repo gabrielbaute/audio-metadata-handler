@@ -1,0 +1,22 @@
+services:
+  audio-metadata-api:
+    build: .
+    container_name: audio-metadata-handler
+    ports:
+      - "${API_PORT}:8000"
+    volumes:
+      - /tu/ruta/musica:/music:rw  # rw es vital para editar tags
+    environment:
+      - API_PORT=${API_PORT}
+      - API_HOST=${API_HOST}
+      - API_RELOAD=${API_RELOAD:-false}
+      - MUSIC_DIR=${MUSIC_DIR}
+      - PUID=1000  # Tu ID de usuario en Linux
+      - PGID=1000  # Tu ID de grupo
+      - PYTHONASYNCIODEBUG=0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${API_PORT}/health/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
