@@ -3,6 +3,9 @@ import uvicorn
 from app.api import create_app
 from app.settings import AppSettings, MHLogger
 
+AppSettings.ensure_dirs()
+MHLogger.setup_logging()
+
 app = create_app()
 
 def run_server():
